@@ -1,0 +1,152 @@
+{
+  "name": "quota-pet",
+  "displayName": "Quota Pet",
+  "publisher": "vedeshskhatri",
+  "description": "Unofficial live local Antigravity quota monitor in the status bar and sidebar.",
+  "version": "1.2.5",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vedeshskhatri/quota-pet.git"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test dist/test/*.test.js",
+    "package": "npm run compile && npx @vscode/vsce package --allow-missing-repository --no-git-tag-version"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "quotaPet",
+          "title": "Quota Pet",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "quotaPet.explorerView",
+          "name": "Quota Pet"
+        }
+      ],
+      "quotaPet": [
+        {
+          "type": "webview",
+          "id": "quotaPet.sidebarView",
+          "name": "Quota Pet"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "quotaPet.refresh",
+        "title": "Quota Pet: Refresh Quota",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "quotaPet.chooseStatusBarDisplay",
+        "title": "Quota Pet: Choose Status Bar View"
+      },
+      {
+        "command": "quotaPet.addPet",
+        "title": "Quota Pet: Add Pet",
+        "icon": "$(add)"
+      },
+      {
+        "command": "quotaPet.clearUsageLog",
+        "title": "Quota Pet: Clear Usage Log"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "quotaPet.addPet",
+          "when": "view == quotaPet.explorerView || view == quotaPet.sidebarView",
+          "group": "navigation"
+        },
+        {
+          "command": "quotaPet.refresh",
+          "when": "view == quotaPet.explorerView || view == quotaPet.sidebarView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Quota Pet",
+      "properties": {
+        "quotaPet.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 30,
+          "description": "How often to poll the local Antigravity language server for quota updates (seconds, minimum 30)."
+        },
+        "quotaPet.notifyOnRecovery": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a notification once when an exhausted model group becomes usable again."
+        },
+        "quotaPet.displayMode": {
+          "type": "string",
+          "enum": [
+            "pet",
+            "ring",
+            "text"
+          ],
+          "default": "pet",
+          "description": "Sidebar display mode for quota visualization."
+        },
+        "quotaPet.petType": {
+          "type": "string",
+          "enum": [
+            "sprout",
+            "bot",
+            "owl"
+          ],
+          "default": "sprout",
+          "description": "Default pet kind when adding a new pet."
+        },
+        "quotaPet.scene": {
+          "type": "string",
+          "enum": [
+            "farmland",
+            "future",
+            "waterlands"
+          ],
+          "default": "farmland",
+          "description": "Pixel-art background scene for the pet habitat."
+        },
+        "quotaPet.statusBarDisplay": {
+          "type": "string",
+          "enum": [
+            "lowest",
+            "both",
+            "gemini",
+            "claude"
+          ],
+          "default": "lowest",
+          "description": "Which model group(s) to display in the status bar."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.7.0"
+  }
+}

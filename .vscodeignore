@@ -1,0 +1,9 @@
+.vscode/**
+src/**
+dist/test/**
+tsconfig.json
+*.vsix
+node_modules/**
+.git/**
+FEASIBILITY.md
+oracleJdk-*/**
